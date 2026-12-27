@@ -345,6 +345,11 @@ function paint(){
  box(304-num.length*8,5,10+num.length*8,20,'#100d24c9');
  digits(num,310-num.length*8,10);
 }
+// Some embedded browsers throttle animation frames even with the dialog visible.
+// Use a single timer, integrate real elapsed time and stop on blur or close.
+function schedule(){
+ frame=setTimeout(()=>tick(performance.now()),16);
+}
 function tick(now){
  if(mode!=='run')return;
  let delta=clamp((now-last)/1000,0,.09);
@@ -361,7 +366,7 @@ function tick(now){
  }
  effects=effects.filter(p=>p.life>0);
  paint();
- if(!hp)finish();else frame=requestAnimationFrame(tick);
+ if(!hp)finish();else schedule();
 }
 function command(text,icon,shortcut,action){
  const button=document.createElement('button');
@@ -405,7 +410,7 @@ function start(){
   command('Влево',left,'←',()=>act(-1));command('Вправо',right,'→',()=>act(1));
  }else command(games[current].action,'','Пробел',()=>act(0));
  field.focus({preventScroll:true});
- last=performance.now();frame=requestAnimationFrame(tick);
+ last=performance.now();schedule();
 }
 function act(direction){
  if(mode!=='run')return;
@@ -415,7 +420,7 @@ function act(direction){
 }
 function finish(paused=false){
  if(mode!=='run')return;
- mode=paused?'pause':'over';cancelAnimationFrame(frame);
+ mode=paused?'pause':'over';clearTimeout(frame);
  stopBtn.hidden=true;overlay.hidden=false;
  el('.arc-overlay strong').textContent=paused?'Пауза':'Игра окончена';
  el('.arc-overlay output').textContent='Счёт · '+score;
@@ -425,7 +430,7 @@ function finish(paused=false){
 }
 function exitGame(){
  if(mode==='menu')return;
- cancelAnimationFrame(frame);
+ clearTimeout(frame);
  const b=choices[current];
  mode='menu';current=-1;game=null;
  panel.setAttribute('aria-labelledby','game-title');
