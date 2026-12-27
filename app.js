@@ -364,7 +364,7 @@ $('form').onsubmit=e=>{e.preventDefault();execute($('#command').value);$('#comma
   pause.title=paused?'Включить анимацию':'Приостановить анимацию';
   pause.setAttribute('aria-label',pause.title);
   pause.innerHTML='<svg aria-hidden="true"><use href="#'+(paused?'play':'pause')+'"/></svg>';
-  if(!paused&&visible&&!document.hidden)frame=requestAnimationFrame(draw);
+  if(!paused&&visible&&!document.hidden&&!document.querySelector('#game[open]'))frame=requestAnimationFrame(draw);
  }
  function start(){
   if(!picture.naturalWidth||layer.isConnected)return;
@@ -372,6 +372,8 @@ $('form').onsubmit=e=>{e.preventDefault();execute($('#command').value);$('#comma
   scene.append(layer);scene.parentElement.append(pause);
   pause.onclick=()=>{paused=!paused;sync()};
   document.addEventListener('visibilitychange',sync);
+  // Avoid redrawing the room under the full Dota dialog.
+  new MutationObserver(sync).observe(document.getElementById('game'),{attributes:true,attributeFilter:['open']});
   const preferenceChanged=()=>{paused=reduced.matches;if(paused)ctx.clearRect(0,0,1536,1024);sync()};
   if(reduced.addEventListener)reduced.addEventListener('change',preferenceChanged);
   else reduced.addListener(preferenceChanged);
