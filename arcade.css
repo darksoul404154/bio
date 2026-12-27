@@ -1,0 +1,83 @@
+/* Dota 2 · выбор героя */
+#game{--pad:clamp(16px,3vw,30px);width:min(624px,94%);max-height:94vh;max-height:94dvh;overscroll-behavior:contain}
+#game .close{z-index:2}
+#game-title{margin-bottom:16px}
+#game .profile{background:linear-gradient(115deg,#242536,#1e1d2c);gap:18px;margin:0 0 22px;padding:12px 16px}
+#game .profile img{width:24%;height:100px;object-fit:contain}
+#game .profile strong{font-size:1.75rem}
+#game .profile p{margin:2px 0;font-size:.95rem}
+#game h3{display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap}
+.arc-tag{display:inline-flex;align-items:center;gap:6px;color:#c9abfc;font-size:.84rem;font-weight:700;letter-spacing:0}
+.arc-tag svg{width:1.42em;height:1.42em}
+.rank .arc-tag{margin-left:5px}
+#game .heroes{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:12px}
+.pick{display:grid;grid-template-columns:1fr auto;align-items:center;overflow:hidden;text-align:left;background:var(--tile);border:1px solid var(--edge);border-radius:14px;position:relative}
+.pick:hover,.pick:focus-visible{border-color:var(--tone);transform:translateY(-2px);box-shadow:0 4px 14px #0003}
+.pick canvas,.arcade canvas{image-rendering:pixelated;display:block}
+.pick canvas{grid-column:1/-1;width:100%;aspect-ratio:3}
+.heroes .pick span,.heroes .pick small{padding:0 0 0 14px;background:none;color:#fff;line-height:1.3}
+.heroes .pick span{font-size:1.04rem;letter-spacing:-.02em;font-weight:800;margin:10px 0 2px}
+.heroes .pick small{font-size:.85rem;color:var(--tone);font-weight:600;margin-bottom:12px}
+.pick i{grid-column:2;grid-row:2/4;display:grid;place-items:center;background:var(--tone);border-radius:50%;color:var(--tile);width:29px;height:29px;margin:0 14px 0 2px;font-style:normal}
+.pick i svg{width:15px;height:15px}
+.pick:hover i{background:white}
+#game.in-game>:is(h2,.profile,h3,.heroes){display:none}
+.arcade{user-select:none;-webkit-user-select:none}
+.arcade button,.arcade canvas{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.arc-menu,.arc-title,.arc-row,.arc-back,.arc-best,.arc-action{display:flex;align-items:center}
+.arc-menu{height:38px;justify-content:space-between;margin-right:54px}
+.arc-back{gap:7px;font-size:.95rem;font-weight:700;padding:8px 0}
+.arc-best{gap:6px;font-size:.86rem;font-weight:700;font-variant-numeric:tabular-nums;color:#e3ddf2}
+.arc-best svg{color:#ffce72}
+.arc-title{gap:12px;margin:16px 0}
+.arc-title canvas{width:46px}
+.arc-title h2{margin:0;padding:0;min-height:0;line-height:1.24;font-size:clamp(1.2rem,4.7vw,1.66rem)}
+.arc-title small{display:block;color:var(--tone);font-size:.87rem;font-weight:700}
+.arc-pause{margin-left:auto;background:#292735;border-radius:10px;width:40px;height:40px;display:grid;place-items:center}
+.arc-field{position:relative;overflow:hidden;border:1px solid var(--edge);border-radius:12px;background:#0e0c1a}
+.arc-field canvas{width:100%;aspect-ratio:16/9;cursor:pointer;touch-action:none}
+.arc-field canvas:focus-visible{outline:2px solid var(--tone);outline-offset:-3px}
+.arc-overlay{position:absolute;inset:0;background:#0c0919bb;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;pointer-events:none}
+.arc-overlay strong{font-size:clamp(1.4rem,5vw,2rem)}
+.arc-overlay output{font-weight:800;color:var(--tone);font-size:1.1rem}
+.arcade p{font-size:.95rem;line-height:1.5;margin:14px 0 16px}
+.arc-row{gap:10px}
+.arc-action{flex:1;justify-content:center;gap:9px;font-size:1.06rem;border-radius:12px;font-weight:800;color:#141123;background:var(--tone);min-height:54px;box-shadow:0 -4px 0 #0002 inset}
+.arc-action:hover{color:#141123;filter:brightness(1.07)}
+.arc-action:active{transform:translateY(2px);box-shadow:none}
+.arc-action kbd{font:600 .76rem Manrope,sans-serif;line-height:1;background:#08062318;padding:5px 7px;border-radius:5px}
+@media (pointer:coarse){.arc-action kbd{display:none}}
+@media(max-width:890px){.rank .arc-tag{display:none}}
+@media(max-width:520px){
+ #game .profile{padding:10px 8px;gap:10px;margin-bottom:16px}
+ #game .profile img{height:84px}
+ #game .profile strong{font-size:1.45rem}
+ #game .profile p{font-size:.85rem}
+ #game h3{font-size:1rem}
+ #game .heroes{gap:8px}
+ .heroes .pick span,.heroes .pick small{padding-left:9px;white-space:nowrap;grid-column:1/-1}
+ .heroes .pick span{font-size:clamp(.84rem,3.8vw,1rem);margin-top:8px}
+ .heroes .pick small{font-size:clamp(.69rem,3.13vw,.82rem);margin-bottom:9px}
+ .pick i{position:absolute;top:5px;right:5px;grid-area:auto;margin:0;width:20px;height:20px}
+ .pick i svg{width:11px;height:11px}
+ .pick canvas{aspect-ratio:2.38;object-fit:cover}
+ .arc-title canvas{width:38px}
+ .arc-title{gap:9px}
+ .arc-menu{margin-right:48px}
+ .arc-best,.arc-back,.arc-tag{font-size:.8rem}
+ .arcade p{font-size:.9rem}
+ .arc-action kbd{display:none}
+}
+@media(max-height:520px) and (min-width:540px){
+ #game.in-game{--pad:12px;width:min(760px,96%)}
+ .arcade{display:grid;grid-template-columns:56% minmax(0,1fr);column-gap:14px}
+ .arc-menu{grid-column:1/-1;margin-bottom:8px}
+ .arc-field{grid-area:2/1/5/2;align-self:center}
+ .arc-title{margin:0;gap:6px}
+ .arc-title canvas{display:none}
+ .arc-title h2{font-size:1.1rem}
+ .arcade p{font-size:.81rem;margin:6px 0}
+ .arc-action{min-height:44px;font-size:.9rem;gap:4px}
+ .arc-action kbd{display:none}
+ .arc-row{gap:6px}
+}
